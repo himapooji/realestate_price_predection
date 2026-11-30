@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Estimate price – RealEstate{% endblock %}
+{% block content %}
+<div class="page"><div class="wrap split">
+  <div class="split-side">
+    <h1 style="font-size:clamp(2rem,4vw,3rem)">Estimate a home price</h1>
+    <p>Tell us about the property. We compare it with listings in the same locality.</p>
+    <ul>
+      <li>Use the total built-up area in square feet.</li>
+      <li>Pick a locality from the list for the best match. Others are grouped as "other".</li>
+    </ul>
+  </div>
+  <div class="card">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="field">
+        <label for="location">Locality</label>
+        <input class="input" id="location" name="location" list="localities" placeholder="e.g. Whitefield" value="{{ values.location|default:'' }}" required autofocus>
+        <datalist id="localities">{% for l in localities %}<option value="{{ l }}">{% endfor %}</datalist>
+      </div>
+      <div class="field">
+        <label for="sqft">Total area (sq ft)</label>
+        <input class="input" id="sqft" name="sqft" type="number" min="100" step="any" placeholder="e.g. 1200" value="{{ values.sqft|default:'' }}" required>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="bhk">Bedrooms (BHK)</label>
+          <input class="input" id="bhk" name="bhk" type="number" min="1" max="20" step="1" placeholder="2" value="{{ values.bhk|default:'' }}" required></div>
+        <div class="field"><label for="bath">Bathrooms</label>
+          <input class="input" id="bath" name="bath" type="number" min="1" max="20" step="1" placeholder="2" value="{{ values.bath|default:'' }}" required></div>
+      </div>
+      <button class="btn btn-dark btn-block" type="submit">Get estimate</button>
+    </form>
+  </div>
+</div></div>
+{% endblock %}

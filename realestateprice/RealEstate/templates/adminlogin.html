@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Admin login – RealEstate{% endblock %}
+{% block content %}
+<div class="page"><div class="wrap split">
+  <div class="split-side">
+    <h1 style="font-size:clamp(2rem,4vw,3rem)">Admin dashboard</h1>
+    <p>See every estimate requested on the site.</p>
+  </div>
+  <div class="card">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="field"><label for="username">User name</label>
+        <input class="input" id="username" name="username" type="text" placeholder="" autocomplete="username" required autofocus></div>
+      <div class="field"><label for="password">Password</label>
+        <input class="input" id="password" name="password" type="password" placeholder="" autocomplete="current-password" required></div>
+      <button class="btn btn-dark btn-block" type="submit">Log in to dashboard</button>
+    </form>
+    <p class="alt-link">Not an admin? <a href="{% url 'login' %}">Go to user login</a></p>
+  </div>
+</div></div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Log in – RealEstate{% endblock %}
+{% block content %}
+<div class="page"><div class="wrap split">
+  <div class="split-side">
+    <h1 style="font-size:clamp(2rem,4vw,3rem)">Welcome back</h1>
+    <p>Log in to estimate the price of a home.</p>
+  </div>
+  <div class="card">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="field"><label for="uname">User name</label>
+        <input class="input" id="uname" name="uname" type="text" placeholder="Your user name" autocomplete="username" required autofocus></div>
+      <div class="field"><label for="psw">Password</label>
+        <input class="input" id="psw" name="psw" type="password" placeholder="Your password" autocomplete="current-password" required></div>
+      <button class="btn btn-dark btn-block" type="submit">Log in</button>
+    </form>
+    <p class="alt-link">New here? <a href="{% url 'reg' %}">Create an account</a></p>
+  </div>
+</div></div>
+{% endblock %}

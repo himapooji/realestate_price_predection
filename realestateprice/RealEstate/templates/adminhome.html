@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load inr %}
+{% block title %}Dashboard – RealEstate{% endblock %}
+{% block content %}
+<div class="page"><div class="wrap">
+  <h1 style="font-size:clamp(2rem,4vw,3rem)">Estimates dashboard</h1>
+  <div class="stats">
+    <div class="stat"><div class="k">Estimates made</div><div class="v">{{ total }}</div></div>
+    <div class="stat"><div class="k">Average estimate</div><div class="v">{% if avg_price %}{{ avg_price|inr }}{% else %}–{% endif %}</div></div>
+    <div class="stat"><div class="k">Most requested locality</div><div class="v">{{ top_location|default:"–" }}</div></div>
+  </div>
+  <div class="table-tools">
+    <h2 style="margin:0;font-size:1.3rem">All estimates</h2>
+    <input class="input" id="table-filter" type="search" placeholder="Filter by any value" aria-label="Filter estimates">
+  </div>
+  <div class="table-wrap">
+    {% if real_estate %}
+    <table>
+      <thead><tr><th>Locality</th><th>Size</th><th class="num">Area (sq ft)</th><th class="num">Baths</th><th class="num">BHK</th><th class="num">Estimated price</th></tr></thead>
+      <tbody id="rows">
+        {% for i in real_estate %}
+        <tr><td>{{ i.location }}</td><td>{{ i.size }}</td><td class="num">{{ i.sqft|trim_num }}</td><td class="num">{{ i.bath|trim_num }}</td><td class="num">{{ i.bhk|trim_num }}</td><td class="num">{{ i.price|inr }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">No estimates yet. They appear here as users request them.</p>
+    {% endif %}
+  </div>
+</div></div>
+{% endblock %}

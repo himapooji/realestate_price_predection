@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>What is your Bengaluru home worth?</h1>
+      <p class="lede">Enter the area, BHK, bathrooms and locality. Get an estimated market price in seconds, based on listings from across the city.</p>
+      <div class="hero-actions">
+        {% if user.is_authenticated %}
+          <a class="btn btn-primary" href="{% url 'data' %}">Estimate a price</a>
+        {% else %}
+          <a class="btn btn-primary" href="{% url 'reg' %}">Create free account</a>
+          <a class="btn btn-ghost" href="{% url 'login' %}">Log in</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg class="skyline" viewBox="0 0 470 350" role="img">
+        <rect class="b" style="--i:0" x="10" y="220" width="30" height="120" rx="2"/>
+        <rect class="b alt" style="--i:1" x="48" y="140" width="30" height="200" rx="2"/>
+        <rect class="b" style="--i:2" x="86" y="180" width="30" height="160" rx="2"/>
+        <rect class="b" style="--i:3" x="124" y="90" width="30" height="250" rx="2"/>
+        <rect class="b alt" style="--i:4" x="162" y="150" width="30" height="190" rx="2"/>
+        <rect class="b home" style="--i:5" x="200" y="30" width="30" height="310" rx="2"/>
+        <rect class="b" style="--i:6" x="238" y="120" width="30" height="220" rx="2"/>
+        <rect class="b alt" style="--i:7" x="276" y="190" width="30" height="150" rx="2"/>
+        <rect class="b" style="--i:8" x="314" y="80" width="30" height="260" rx="2"/>
+        <rect class="b" style="--i:9" x="352" y="160" width="30" height="180" rx="2"/>
+        <rect class="b alt" style="--i:10" x="390" y="210" width="30" height="130" rx="2"/>
+        <rect class="b" style="--i:11" x="428" y="130" width="30" height="210" rx="2"/>
+        <rect class="ground" x="0" y="340" width="470" height="10"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Three steps to an estimate</h2>
+    <ol class="steps">
+      <li><h3>Create an account</h3><p>Sign up with your name and email. It takes under a minute.</p></li>
+      <li><h3>Describe the home</h3><p>Choose a locality and enter the total square feet, BHK and number of bathrooms.</p></li>
+      <li><h3>Read your estimate</h3><p>See the price in lakh or crore, plus the rate per square foot.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap note">
+    <h2>How to read the number</h2>
+    <div>
+      <p>The estimate comes from a regression model trained on Bengaluru listing prices. It reflects asking prices, not final sale prices.</p>
+      <p>Localities with very few listings are grouped together, so estimates there are rougher. Use the figure as a starting point for a conversation, not a valuation.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

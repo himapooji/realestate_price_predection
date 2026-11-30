@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load inr %}
+{% block title %}Your estimate – RealEstate{% endblock %}
+{% block content %}
+<div class="page"><div class="wrap" style="max-width:820px">
+  {% if price %}
+  <div class="estimate">
+    <p class="label">Estimated price for a {{ bhk }} BHK in {{ location }}</p>
+    <p class="figure">{{ price|inr }}</p>
+    <p class="exact">₹ {{ price|floatformat:0 }} · about ₹ {{ per_sqft|floatformat:0 }} per sq ft</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Locality</dt><dd>{{ location }}</dd></div>
+    <div><dt>Area</dt><dd>{{ sqft|trim_num }} sq ft</dd></div>
+    <div><dt>Bedrooms</dt><dd>{{ size }}</dd></div>
+    <div><dt>Bathrooms</dt><dd>{{ bath }}</dd></div>
+  </dl>
+  <p class="disclaimer">This is a model estimate from listing prices, not a valuation. Actual sale prices vary with condition, floor, amenities and negotiation.</p>
+  <a class="btn btn-dark" href="{% url 'data' %}">Estimate another home</a>
+  {% else %}
+  <div class="card empty">
+    <h2>No estimate yet</h2>
+    <p style="margin-inline:auto">Enter a property's details to see its estimated price.</p>
+    <a class="btn btn-dark" href="{% url 'data' %}">Estimate a price</a>
+  </div>
+  {% endif %}
+</div></div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}RealEstate – Bengaluru home price estimator{% endblock %}</title>
+  <meta name="description" content="Estimate the market price of a home in Bengaluru from its area, BHK, bathrooms and locality.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f3532'/%3E%3Cpath d='M6 26V14l6-4v16zM14 26V6l6 3v17zM22 26V15l4 2v9z' fill='%23f4b63f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="{% url 'index' %}">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1f5c52"/><path d="M6 26V14l6-4v16zM14 26V6l6 3v17zM22 26V15l4 2v9z" fill="#f4b63f"/></svg>
+        RealEstate
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <ul class="nav" id="site-nav">
+        {% if request.session.is_admin %}
+          <li><a href="{% url 'adminhome' %}"{% if request.resolver_match.url_name == 'adminhome' %} aria-current="page"{% endif %}>Dashboard</a></li>
+          <li><a href="{% url 'adminlogout' %}">Log out</a></li>
+        {% elif user.is_authenticated %}
+          <li><a href="{% url 'index' %}"{% if request.resolver_match.url_name == 'index' %} aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="{% url 'data' %}"{% if request.resolver_match.url_name == 'data' or request.resolver_match.url_name == 'predict' %} aria-current="page"{% endif %}>Estimate price</a></li>
+          <li class="nav-greet">Hi, {{ user.first_name|default:user.username }}</li>
+          <li><a href="{% url 'logout' %}">Log out</a></li>
+        {% else %}
+          <li><a href="{% url 'index' %}"{% if request.resolver_match.url_name == 'index' %} aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="{% url 'login' %}"{% if request.resolver_match.url_name == 'login' %} aria-current="page"{% endif %}>Log in</a></li>
+          <li><a href="{% url 'adminlogin' %}"{% if request.resolver_match.url_name == 'adminlogin' %} aria-current="page"{% endif %}>Admin</a></li>
+          <li class="nav-cta"><a href="{% url 'reg' %}">Create account</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    {% if messages %}
+    <div class="wrap messages" role="status">
+      {% for m in messages %}<div class="msg{% if m.level_tag == 'error' %} error{% endif %}">{{ m }}</div>{% endfor %}
+    </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2024 RealEstate</span>
+      <span>Estimates are indicative and based on Bengaluru listing data.</span>
+    </div>
+  </footer>
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Create account – RealEstate{% endblock %}
+{% block content %}
+<div class="page"><div class="wrap split">
+  <div class="split-side">
+    <h1 style="font-size:clamp(2rem,4vw,3rem)">Create your account</h1>
+    <p>Sign up to get price estimates for homes across Bengaluru.</p>
+  </div>
+  <div class="card">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="row2">
+      <div class="field"><label for="fname">First name</label>
+        <input class="input" id="fname" name="fname" type="text" placeholder="" autocomplete="given-name"></div>
+      <div class="field"><label for="lname">Last name</label>
+        <input class="input" id="lname" name="lname" type="text" placeholder="" autocomplete="family-name"></div>
+      </div>
+      <div class="field"><label for="uname">User name</label>
+        <input class="input" id="uname" name="uname" type="text" placeholder="" autocomplete="username" required></div>
+      <div class="field"><label for="email">Email</label>
+        <input class="input" id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+      <div class="row2">
+      <div class="field"><label for="psw">Password</label>
+        <input class="input" id="psw" name="psw" type="password" placeholder="" autocomplete="new-password" required></div>
+      <div class="field"><label for="psw1">Confirm password</label>
+        <input class="input" id="psw1" name="psw1" type="password" placeholder="" autocomplete="new-password" required></div>
+      </div>
+      <button class="btn btn-dark btn-block" type="submit">Create account</button>
+    </form>
+    <p class="alt-link">Already registered? <a href="{% url 'login' %}">Log in</a></p>
+  </div>
+</div></div>
+{% endblock %}
